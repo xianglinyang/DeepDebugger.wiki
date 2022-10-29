@@ -23,3 +23,9 @@ data(input path)
 │   │   testing_dataset_label.pth
 
 ```
+### model.py
+```python
+net = model.resnet18()
+net.feature_funtion()
+net.prediction_function()
+```
