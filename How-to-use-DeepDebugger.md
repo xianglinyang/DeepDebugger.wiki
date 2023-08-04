@@ -1,7 +1,7 @@
 # Install
 ```python
 import sys
-DeepDebugger_path = "/home/xiangling/git_space/DLVisDebugger"
+DeepDebugger_path = "/home/xiangling/git_space/DeepDebugger"
 sys.path.append(DeepDebugger_path)
 
 ```
