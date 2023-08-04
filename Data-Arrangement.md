@@ -24,6 +24,7 @@ data(input path)
 
 ```
 ### model.py
+Model wrapper must have those two functions.
 ```python
 net = model.resnet18()
 net.feature_funtion()
