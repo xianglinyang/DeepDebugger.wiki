@@ -1,28 +1,28 @@
-# Install
+## Install
 ```python
 import sys
 DeepDebugger_path = "/home/xiangling/git_space/DeepDebugger"
 sys.path.append(DeepDebugger_path)
 
 ```
-# import
+## Import
 ```python
 from writer.summary_writer import SummaryWriter
 log_dir = "path/to/dir" # User define
 writer = SummaryWriter(log_dir)
 ```
-# Generate data (instrumentation)
+## Generate data (instrumentation)
 ```python
 writer.add_training_data(record_train_dataloader) # use test_transform
 writer.add_testing_data(valid_dataloader)
 ```
-# Record checkpoints
+## Record checkpoints
 ```python
 idxs = list(range(len(train_dataset))
 # Noted the first epoch is less than 1
 writer.add_checkpoint_data(model.state_dict(), idxs, epoch+1, epoch)
 ```
-# Config
+## Config
 Record classes, train_num, test_num, feature_dimension
 
 ```python
@@ -67,7 +67,7 @@ config_dict = {
 }
 # <<<<<<<<<< Record Config
 ```
-# save Config
+## save Config
 ```python
 import os,json
 # save config
@@ -77,12 +77,14 @@ with open(os.path.join(log_dir, "config.json"), "w") as f:
     json.dump(config, f)
 ```
 
-# generate Visualization
+## Put model wrapper in model.py
+The model should embed a feature func and a prediction func.
+
+## Generate Visualization
 ```python
 from strategy import TimeVis
 dd = TimeVis(log_dir, config_dict)
 dd.visualize_embedding()
 ```
 
-# put model in model.py
-The model should embedded a feature func and a prediction func.
+
